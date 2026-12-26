@@ -1,0 +1,31 @@
+# https://taskfile.dev
+
+version: "3"
+
+tasks:
+  default:
+    desc: Валидация — format:check → lint → test
+    cmds:
+      - task: format:check
+      - task: lint
+      - task: test
+
+  format:
+    desc: Форматирование всех .mint файлов
+    cmds:
+      - mint format
+
+  format:check:
+    desc: Проверка форматирования
+    cmds:
+      - mint format --check
+
+  lint:
+    desc: Type-check + линтинг
+    cmds:
+      - mint lint
+
+  test:
+    desc: Запуск тестов
+    cmds:
+      - mint test
